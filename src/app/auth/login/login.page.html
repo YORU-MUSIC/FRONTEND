@@ -1,4 +1,4 @@
-<ion-content>
+<ion-content [fullscreen]="true">
   <div class="auth-page">
     <div class="auth-card">
       <div class="logo">YORU<span>♪</span></div>
@@ -11,7 +11,12 @@
       <input type="text" [(ngModel)]="email" autocomplete="username">
 
       <label>CONTRASEÑA</label>
-      <input type="password" [(ngModel)]="password" autocomplete="current-password" (keyup.enter)="submit()">
+      <input
+        type="password"
+        [(ngModel)]="password"
+        autocomplete="current-password"
+        (keyup.enter)="submit()"
+      >
 
       @if (error) { <div class="error">{{ error }}</div> }
 
@@ -19,8 +24,21 @@
         {{ loading ? 'Entrando…' : 'Iniciar sesión' }}
       </button>
 
+      <button
+        class="btn-primary"
+        style="background:#302b3a;color:#bd9cff;margin-top:12px"
+        [disabled]="loading"
+        (click)="loginDemo()"
+      >
+         Entrar en modo demo
+      </button>
+
       <button class="btn-link" routerLink="/forgot-password">¿Olvidaste tu contraseña?</button>
       <button class="btn-link" routerLink="/register">Crear cuenta nueva</button>
+
+      <div class="demo-hint">
+        <strong>Demo:</strong> demo / demo123
+      </div>
     </div>
   </div>
 </ion-content>

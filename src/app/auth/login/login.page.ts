@@ -35,4 +35,11 @@ export class LoginPage {
       }
     });
   }
+
+  // 👇 botón demo
+  loginDemo() {
+    this.email = 'demo';
+    this.password = 'demo123';
+    this.submit();
+  }
 }

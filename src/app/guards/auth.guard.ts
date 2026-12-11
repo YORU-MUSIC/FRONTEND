@@ -6,14 +6,12 @@ export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
   if (auth.token) return true;
-  router.navigate(['/login']);
-  return false;
+  return router.createUrlTree(['/login']);   
 };
 
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
   if (!auth.token) return true;
-  router.navigate(['/home']);
-  return false;
+  return router.createUrlTree(['/home']);
 };

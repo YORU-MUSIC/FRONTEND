@@ -1,167 +1,312 @@
 /*
- * App Global CSS
+ * YORU MUSIC · Global Styles
  * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
-
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
+/* ============================================================
+   VARIABLES GLOBALES
+   ============================================================ */
+:root {
+  --yoru-bg:      #0e0d12;
+  --yoru-panel:   #17161e;
+  --yoru-panel-2: #1f1d28;
+  --yoru-border:  #2a2833;
+  --yoru-border-2:#3a3645;
+  --yoru-text:    #f4f1fa;
+  --yoru-muted:   #8f8a9e;
+  --yoru-muted-2: #6a657a;
+  --yoru-accent:  #bd9cff;
+  --yoru-accent-2:#9d7de0;
+  --yoru-accent-bg:#1e1830;
+  --yoru-danger-bg: #2b1620;
+  --yoru-danger:  #ff9db4;
+  --yoru-success-bg: #152520;
+  --yoru-success: #8ee6b8;
 
+  --yoru-radius-sm: 10px;
+  --yoru-radius:    14px;
+  --yoru-radius-lg: 20px;
+
+  --yoru-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Fondo general de toda la app */
+ion-content {
+  --background: var(--yoru-bg);
+}
+
+ion-router-outlet {
+  background: var(--yoru-bg);
+}
+
+html, body {
+  background: var(--yoru-bg);
+  font-family: var(--yoru-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   AUTH PAGES (login, register, forgot, reset)
+   ============================================================ */
 .auth-page {
-  --background: #101014;
-  color: #f5f2fa;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px 22px;
-  min-height: 100vh;
+  padding: 24px 16px;
+  background: var(--yoru-bg);
+  color: var(--yoru-text);
   box-sizing: border-box;
 
   .auth-card {
     width: 100%;
     max-width: 420px;
-    background: #1b1a22;
-    border: 1px solid #302b3a;
-    border-radius: 22px;
-    padding: 32px 26px;
-    box-shadow: 0 20px 60px rgba(189,156,255,.08);
+    background: var(--yoru-panel);
+    border: 1px solid var(--yoru-border);
+    border-radius: var(--yoru-radius-lg);
+    padding: 36px 32px 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   }
 
   .logo {
     font-size: 26px;
     font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
+    letter-spacing: 3px;
     text-align: center;
+    margin-bottom: 8px;
+    color: var(--yoru-text);
 
-    span { color: #bd9cff; }
+    span {
+      color: var(--yoru-accent);
+      margin-left: 4px;
+    }
   }
 
   .tagline {
     text-align: center;
-    color: #9994a6;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 28px;
+    color: var(--yoru-muted);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
   }
 
   h1 {
     font-size: 22px;
-    margin: 0 0 6px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: var(--yoru-text);
   }
 
   .subtitle {
-    color: #9994a6;
+    color: var(--yoru-muted);
     font-size: 13px;
-    margin-bottom: 22px;
+    line-height: 1.5;
+    margin: 0 0 24px;
   }
 
   label {
     display: block;
-    font-size: 12px;
-    color: #9994a6;
-    margin: 14px 0 6px;
-    letter-spacing: 1px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--yoru-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 18px 0 8px;
   }
 
   input {
     width: 100%;
-    background: #101014;
-    border: 1px solid #393442;
-    border-radius: 12px;
-    padding: 14px;
-    color: #f5f2fa;
+    background: var(--yoru-bg);
+    border: 1px solid var(--yoru-border-2);
+    border-radius: var(--yoru-radius);
+    padding: 14px 16px;
+    color: var(--yoru-text);
     font-size: 14px;
+    font-family: inherit;
     box-sizing: border-box;
-    transition: border-color .2s;
+
+    &::placeholder {
+      color: var(--yoru-muted-2);
+    }
 
     &:focus {
       outline: none;
-      border-color: #bd9cff;
+      border-color: var(--yoru-accent);
     }
   }
 
   .btn-primary {
     width: 100%;
-    margin-top: 22px;
+    margin-top: 24px;
     padding: 15px;
     border: 0;
-    border-radius: 14px;
-    background: #bd9cff;
+    border-radius: var(--yoru-radius);
+    background: var(--yoru-accent);
     color: #171020;
-    font-weight: 750;
-    font-size: 15px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: opacity .2s;
 
-    &:disabled { opacity: .5; cursor: not-allowed; }
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-secondary {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--yoru-border-2);
+    border-radius: var(--yoru-radius);
+    background: transparent;
+    color: var(--yoru-accent);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
   }
 
   .btn-link {
     display: block;
     width: 100%;
-    margin-top: 14px;
+    margin-top: 16px;
     background: none;
     border: 0;
-    color: #bd9cff;
+    color: var(--yoru-accent);
     font-size: 13px;
     cursor: pointer;
     text-align: center;
+    padding: 6px 0;
   }
 
   .error {
-    background: #3a1f2a;
-    color: #ff9db4;
-    padding: 12px;
-    border-radius: 10px;
+    background: var(--yoru-danger-bg);
+    color: var(--yoru-danger);
+    padding: 12px 14px;
+    border-radius: var(--yoru-radius-sm);
     font-size: 13px;
-    margin-top: 14px;
+    margin-top: 16px;
+    border: 1px solid rgba(255, 157, 180, 0.15);
   }
 
   .success {
-    background: #1f3a2a;
-    color: #9dffc4;
-    padding: 12px;
-    border-radius: 10px;
+    background: var(--yoru-success-bg);
+    color: var(--yoru-success);
+    padding: 12px 14px;
+    border-radius: var(--yoru-radius-sm);
     font-size: 13px;
-    margin-top: 14px;
+    margin-top: 16px;
+    border: 1px solid rgba(142, 230, 184, 0.15);
   }
 
   .code-input {
     text-align: center;
-    font-size: 26px;
-    letter-spacing: 12px;
-    font-weight: 800;
-    color: #bd9cff;
+    font-size: 24px;
+    letter-spacing: 10px;
+    font-weight: 700;
+    color: var(--yoru-accent);
+    padding-left: 20px;
   }
+
+  .demo-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--yoru-muted);
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--yoru-border);
+
+    strong {
+      color: var(--yoru-accent);
+      font-weight: 600;
+    }
+  }
+}
+
+/* Responsive: en móviles muy pequeños */
+@media (max-width: 380px) {
+  .auth-page {
+    padding: 16px 12px;
+
+    .auth-card {
+      padding: 28px 22px 24px;
+    }
+  }
+}
+/* ============================================================
+   FORZAR ESTILOS DE IONIC (para que no rompa el diseño Yoru)
+   ============================================================ */
+
+// Fondo global de Ionic
+ion-app {
+  background: var(--yoru-bg) !important;
+  color: var(--yoru-text) !important;
+}
+
+ion-router-outlet {
+  background: var(--yoru-bg) !important;
+}
+
+// Ionic Content
+ion-content {
+  --background: var(--yoru-bg) !important;
+  --color: var(--yoru-text) !important;
+  --ion-background-color: var(--yoru-bg) !important;
+  --ion-text-color: var(--yoru-text) !important;
+  background: var(--yoru-bg) !important;
+}
+
+// Ionic variables globales (esto es CLAVE)
+:root {
+  --ion-background-color: #0e0d12;
+  --ion-background-color-rgb: 14, 13, 18;
+  --ion-text-color: #f4f1fa;
+  --ion-text-color-rgb: 244, 241, 250;
+  --ion-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                      "Helvetica Neue", Arial, sans-serif;
+  --ion-color-primary: #bd9cff;
+  --ion-color-primary-rgb: 189, 156, 255;
+  --ion-color-primary-contrast: #171020;
+  --ion-color-primary-contrast-rgb: 23, 16, 32;
+  --ion-color-primary-shade: #a689e0;
+  --ion-color-primary-tint: #c4a9ff;
+}
+
+// Scroll interno de Ionic
+ion-content::part(scroll) {
+  background: var(--yoru-bg);
+}
+
+// Evita que Ionic meta padding o márgenes por defecto
+ion-content::part(background) {
+  background: var(--yoru-bg);
+}
+
+// Páginas de Ionic
+ion-page {
+  background: var(--yoru-bg) !important;
+}
+
+// Status bar / header de Ionic (si alguna vez usas ion-header)
+ion-header, ion-toolbar {
+  --background: var(--yoru-bg);
+  --color: var(--yoru-text);
+  --border-color: var(--yoru-border);
 }

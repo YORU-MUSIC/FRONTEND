@@ -1,0 +1,31 @@
+<app-navbar title="Biblioteca"></app-navbar>
+
+<div class="bib-container">
+  <div class="search-row">
+    <input
+      class="search-input"
+      type="search"
+      placeholder="Buscar en tu biblioteca..."
+      [(ngModel)]="searchQuery"
+    >
+  </div>
+
+  <div class="tracks">
+    @if (filteredTracks.length === 0) {
+      <div class="empty">
+        <strong>No hay canciones en tu biblioteca.</strong>
+      </div>
+    } @else {
+      @for (track of filteredTracks; track track.uri) {
+        <div class="track-card">
+          <div class="track-cover">♪</div>
+          <div class="track-info">
+            <strong>{{ track.name }}</strong>
+            <small>{{ track.artist }} · {{ track.album }}</small>
+            <p>{{ track.description }}</p>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

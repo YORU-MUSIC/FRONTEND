@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  background: #101014;
+}
+
+.yoru-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #101014;
+  border-bottom: 1px solid #25232c;
+  color: #f5f2fa;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+
+  * { box-sizing: border-box; }
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #f5f2fa;
+
+  span {
+    color: #bd9cff;
+    margin-left: 4px;
+  }
+}
+
+.tag {
+  color: #9994a6;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.nav-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #bd9cff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  flex: 1;
+  text-align: center;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: #9994a6;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+
+  &:hover { color: #f5f2fa; }
+
+  &.active {
+    color: #bd9cff;
+    background: #1b1a22;
+  }
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #1b1a22;
+  border: 1px solid #302b3a;
+  color: #bd9cff;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+
+  &:active { background: #292331; }
+}
+
+/* Responsive: en móviles muy pequeños, ocultar el tagline */
+@media (max-width: 420px) {
+  .tag { display: none; }
+  .nav-title { display: none; }
+  .nav-link { padding: 6px 8px; font-size: 12px; }
+}
